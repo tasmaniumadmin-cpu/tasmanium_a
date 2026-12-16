@@ -1,0 +1,8 @@
+{
+  "name": "Remix Click",
+  "description": "Click is a professional network connecting Instagram content creators and influencers with brands through structured creator media kits and business profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
