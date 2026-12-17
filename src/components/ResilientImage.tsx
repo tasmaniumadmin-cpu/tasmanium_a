@@ -3,6 +3,13 @@ import { useState } from 'react';
 interface ResilientImageProps {
   src: string;
   alt: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
   className?: string;
   fallbackTitle?: string;
 }
@@ -10,6 +17,13 @@ interface ResilientImageProps {
 export function ResilientImage({
   src,
   alt,
+  srcSet,
+  sizes,
+  width,
+  height,
+  loading = 'lazy',
+  decoding = 'async',
+  fetchPriority,
   className = '',
   fallbackTitle = 'Tasmanium Studio Visual',
 }: ResilientImageProps) {
@@ -43,6 +57,13 @@ export function ResilientImage({
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

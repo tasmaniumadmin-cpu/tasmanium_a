@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PageRoute } from '../types';
 
@@ -14,7 +14,7 @@ const NAV_ITEMS: { route: PageRoute; label: string }[] = [
   { route: 'clients', label: 'Clients' },
 ];
 
-export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
+export const Navbar = memo(function Navbar({ activeRoute, onNavigate }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSelect = (route: PageRoute) => {
@@ -127,4 +127,4 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
       )}
     </header>
   );
-}
+});

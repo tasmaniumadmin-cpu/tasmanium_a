@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Mail, MessageCircle, Phone, X } from 'lucide-react';
 import {
   CONTACT_EMAIL,
@@ -11,7 +11,9 @@ interface FloatingContactProps {
   onOpenContactPage: () => void;
 }
 
-export function FloatingContact({ onOpenContactPage }: FloatingContactProps) {
+export const FloatingContact = memo(function FloatingContact({
+  onOpenContactPage,
+}: FloatingContactProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -92,4 +94,4 @@ export function FloatingContact({ onOpenContactPage }: FloatingContactProps) {
       </button>
     </div>
   );
-}
+});

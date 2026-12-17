@@ -1,16 +1,17 @@
 import { ArrowUpRight } from 'lucide-react';
 import { MonogramAvatar } from '../components/MonogramAvatar';
 import { ResilientImage } from '../components/ResilientImage';
-import { COVER_ARCHITECTURE, WHO_ITS_FOR } from '../data/tasmaniumData';
+import { CLIENT_ROSTER, COVER_ARCHITECTURE } from '../data/portfolioData';
+import { WHO_ITS_FOR } from '../data/tasmaniumData';
 import { ClientRosterItem } from '../types';
 
 interface ClientsPageProps {
-  clients: ClientRosterItem[];
+  clients?: ClientRosterItem[];
   onOpenCase: (caseId: string) => void;
   onContact: (topic?: string) => void;
 }
 
-export function ClientsPage({ clients, onOpenCase, onContact }: ClientsPageProps) {
+export function ClientsPage({ clients = CLIENT_ROSTER, onOpenCase, onContact }: ClientsPageProps) {
   return (
     <div className="max-w-[1200px] mx-auto px-6 pt-16 pb-24 md:pt-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10 items-stretch">
@@ -47,6 +48,10 @@ export function ClientsPage({ clients, onOpenCase, onContact }: ClientsPageProps
         <div className="lg:col-span-5 border border-white/10 bg-[#0D0D0F] overflow-hidden min-h-[260px]">
           <ResilientImage
             src={COVER_ARCHITECTURE}
+            width={960}
+            height={536}
+            loading="lazy"
+            decoding="async"
             alt="Tasmanium workspace"
             className="w-full h-full object-cover"
             fallbackTitle="Tasmanium"

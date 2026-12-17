@@ -1,14 +1,23 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { FloatingContact } from './components/FloatingContact';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { CASE_STUDIES, CLIENT_ROSTER, SERVICES } from './data/tasmaniumData';
-import { AuditPage } from './pages/AuditPage';
-import { CaseStudiesPage } from './pages/CaseStudiesPage';
-import { ClientsPage } from './pages/ClientsPage';
+import { SERVICES } from './data/tasmaniumData';
 import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
 import { PageRoute } from './types';
+
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+);
+const CaseStudiesPage = lazy(() =>
+  import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage })),
+);
+const ClientsPage = lazy(() =>
+  import('./pages/ClientsPage').then((m) => ({ default: m.ClientsPage })),
+);
+const AuditPage = lazy(() =>
+  import('./pages/AuditPage').then((m) => ({ default: m.AuditPage })),
+);
 
 const VALID_ROUTES: PageRoute[] = ['home', 'services', 'cases', 'clients', 'contact'];
 
@@ -30,26 +39,33 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = (nextRoute: PageRoute) => {
+  const navigateTo = useCallback((nextRoute: PageRoute) => {
     if (window.location.hash !== `#${nextRoute}`) {
       window.location.hash = nextRoute;
     }
     if (nextRoute !== 'cases') setSelectedCaseId(null);
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+  }, []);
 
-  const openCaseStudy = (caseId: string) => {
+  const openCaseStudy = useCallback((caseId: string) => {
     setSelectedCaseId(caseId);
     window.location.hash = 'cases';
     setRoute('cases');
     window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+  }, []);
 
-  const openContact = (topic?: string) => {
-    setPreselectedTopic(topic);
-    navigateTo('contact');
-  };
+  const openContact = useCallback(
+    (topic?: string) => {
+      setPreselectedTopic(topic);
+      navigateTo('contact');
+    },
+    [navigateTo],
+  );
+
+  const openContactFromFloating = useCallback(() => {
+    openContact();
+  }, [openContact]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#050505] text-white">
@@ -64,32 +80,40 @@ export default function App() {
           />
         )}
 
-        {route === 'services' && (
-          <ServicesPage services={SERVICES} onContact={openContact} />
-        )}
+        {route !== 'home' && (
+          <Suspense
+            fallback={
+              <div className="max-w-[1200px] mx-auto px-6 py-24 text-sm text-[#A1A1A6]">
+                Loading...
+              </div>
+            }
+          >
+            {route === 'services' && (
+              <ServicesPage services={SERVICES} onContact={openContact} />
+            )}
 
-        {route === 'cases' && (
-          <CaseStudiesPage
-            caseStudies={CASE_STUDIES}
-            selectedCaseId={selectedCaseId}
-            onSelectCase={setSelectedCaseId}
-            onContact={openContact}
-          />
-        )}
+            {route === 'cases' && (
+              <CaseStudiesPage
+                selectedCaseId={selectedCaseId}
+                onSelectCase={setSelectedCaseId}
+                onContact={openContact}
+              />
+            )}
 
-        {route === 'clients' && (
-          <ClientsPage
-            clients={CLIENT_ROSTER}
-            onOpenCase={openCaseStudy}
-            onContact={openContact}
-          />
-        )}
+            {route === 'clients' && (
+              <ClientsPage
+                onOpenCase={openCaseStudy}
+                onContact={openContact}
+              />
+            )}
 
-        {route === 'contact' && <AuditPage initialTopic={preselectedTopic} />}
+            {route === 'contact' && <AuditPage initialTopic={preselectedTopic} />}
+          </Suspense>
+        )}
       </main>
 
       <Footer onNavigate={navigateTo} />
-      <FloatingContact onOpenContactPage={() => openContact()} />
+      <FloatingContact onOpenContactPage={openContactFromFloating} />
     </div>
   );
 }

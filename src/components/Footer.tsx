@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -18,9 +19,9 @@ const FOOTER_LINKS: { route: PageRoute; label: string }[] = [
   { route: 'contact', label: 'Contact us' },
 ];
 
-export function Footer({ onNavigate }: FooterProps) {
+export const Footer = memo(function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="border-t border-white/10 bg-[#050505] text-[#8E8E93]">
+    <footer className="border-t border-white/10 bg-[#050505] text-[#A1A1A6]">
       <div className="max-w-[1200px] mx-auto px-6 py-14">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-10 pb-10 border-b border-white/10">
           <div className="max-w-xs">
@@ -34,7 +35,7 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               Tasmanium
             </a>
-            <p className="mt-3 text-sm leading-relaxed text-[#8E8E93]">
+            <p className="mt-3 text-sm leading-relaxed text-[#A1A1A6]">
               Performance advertising, conversion websites, Google Business Profile optimisation,
               and WhatsApp automation built for measurable revenue growth.
             </p>
@@ -52,7 +53,7 @@ export function Footer({ onNavigate }: FooterProps) {
                         e.preventDefault();
                         onNavigate(item.route);
                       }}
-                      className="text-[#8E8E93] hover:text-white transition-colors duration-150"
+                      className="text-[#A1A1A6] hover:text-white transition-colors duration-150"
                     >
                       {item.label}
                     </a>
@@ -63,7 +64,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
             <div>
               <p className="text-xs font-medium text-white mb-3">Capabilities</p>
-              <ul className="space-y-2.5 text-sm text-[#8E8E93]">
+              <ul className="space-y-2.5 text-sm text-[#A1A1A6]">
                 <li>Google Ads &amp; Meta Ads</li>
                 <li>Lead Generation</li>
                 <li>Websites &amp; Landing Pages</li>
@@ -88,7 +89,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <li>
                   <a
                     href={CONTACT_PHONE_HREF}
-                    className="text-[#8E8E93] hover:text-white transition-colors duration-150 font-mono"
+                    className="text-[#A1A1A6] hover:text-white transition-colors duration-150 font-mono"
                   >
                     {CONTACT_PHONE_DISPLAY}
                   </a>
@@ -96,22 +97,22 @@ export function Footer({ onNavigate }: FooterProps) {
                 <li>
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-[#8E8E93] hover:text-white transition-colors duration-150"
+                    className="text-[#A1A1A6] hover:text-white transition-colors duration-150"
                   >
                     {CONTACT_EMAIL}
                   </a>
                 </li>
-                <li className="text-[#8E8E93]">India</li>
+                <li className="text-[#A1A1A6]">India</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#6E6E73]">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#A1A1A6]">
           <p>© 2026 Tasmanium. All rights reserved.</p>
           <p>Paid Advertising · Websites · Google Business Visibility · Automation</p>
         </div>
       </div>
     </footer>
   );
-}
+});

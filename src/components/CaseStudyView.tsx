@@ -26,6 +26,10 @@ export function CaseStudyView({ study, onBack, onContact }: CaseStudyViewProps) 
         <div className="h-48 md:h-64 w-full border-b border-white/10 bg-[#0D0D0F] overflow-hidden relative">
           <ResilientImage
             src={study.coverImage}
+            width={960}
+            height={717}
+            loading="lazy"
+            decoding="async"
             alt={`${study.clientName} visual`}
             className="w-full h-full object-cover"
             fallbackTitle={study.clientName}

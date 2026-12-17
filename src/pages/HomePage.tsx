@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ResilientImage } from '../components/ResilientImage';
 import {
   AUTOMATION_CARDS,
   AUTOMATION_HEADLINE,
-  COVER_STUDIO,
+  HERO_IMAGE,
   HOW_IT_WORKS_STEPS,
   PROOF_PLACEHOLDERS,
   WHO_ITS_FOR,
@@ -17,7 +17,7 @@ interface HomePageProps {
   onContact: (topic?: string) => void;
 }
 
-export function HomePage({ services, onNavigate, onContact }: HomePageProps) {
+export const HomePage = memo(function HomePage({ services, onNavigate, onContact }: HomePageProps) {
   const [selectedBusinessId, setSelectedBusinessId] = useState<string>(WHO_ITS_FOR[0].id);
   const activeBusiness =
     WHO_ITS_FOR.find((item) => item.id === selectedBusinessId) || WHO_ITS_FOR[0];
@@ -58,11 +58,18 @@ export function HomePage({ services, onNavigate, onContact }: HomePageProps) {
           </div>
         </div>
 
-        {/* Monochrome Studio Hero Visual */}
+        {/* Monochrome Studio Hero Visual (LCP element) */}
         <div className="mt-14 border border-white/10 bg-[#0D0D0F] overflow-hidden">
           <div className="relative aspect-[16/9] w-full">
             <ResilientImage
-              src={COVER_STUDIO}
+              src={HERO_IMAGE.src}
+              srcSet={HERO_IMAGE.srcSet}
+              sizes={HERO_IMAGE.sizes}
+              width={HERO_IMAGE.width}
+              height={HERO_IMAGE.height}
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               alt="Minimalist monochrome studio representing Tasmanium growth systems"
               className="w-full h-full object-cover"
               fallbackTitle="Tasmanium"
@@ -293,4 +300,4 @@ export function HomePage({ services, onNavigate, onContact }: HomePageProps) {
       </section>
     </div>
   );
-}
+});

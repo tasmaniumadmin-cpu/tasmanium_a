@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { CaseStudyView } from '../components/CaseStudyView';
 import { MonogramAvatar } from '../components/MonogramAvatar';
+import { CASE_STUDIES } from '../data/portfolioData';
 import { BusinessCategory, CaseStudy } from '../types';
 
 interface CaseStudiesPageProps {
-  caseStudies: CaseStudy[];
+  caseStudies?: CaseStudy[];
   selectedCaseId: string | null;
   onSelectCase: (caseId: string | null) => void;
   onContact: (topic?: string) => void;
@@ -20,7 +21,7 @@ const SECTORS: BusinessCategory[] = [
 ];
 
 export function CaseStudiesPage({
-  caseStudies,
+  caseStudies = CASE_STUDIES,
   selectedCaseId,
   onSelectCase,
   onContact,
@@ -84,7 +85,7 @@ export function CaseStudiesPage({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by sector or outcome..."
             aria-label="Search results"
-            className="w-full bg-[#0A0A0C] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-[#55555A] focus:border-white focus:outline-none"
+            className="w-full bg-[#0A0A0C] border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-[#8E8E93] focus:border-white focus:outline-none"
           />
         </div>
       </div>
